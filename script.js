@@ -3,6 +3,7 @@ const clearButton = document.querySelector("#clear")
 const numButtons = document.querySelectorAll(".number")
 const operatorButtons = document.querySelectorAll(".operator")
 const resultButton = document.querySelector(".result")
+const button0 = document.querySelector("#no0")
 
 let val1 = ""
 let val2 = ""
@@ -31,27 +32,34 @@ function divide(a, b) {
 }
 
 function operate(a, b, oper) {
-    val1 = Number(a)
-    val2 = Number(b)
+    num1 = Number(a)
+    num2 = Number(b)
     if (oper === "+") {
-        return add(val1, val2)
+        return add(num1, num2)
     } else if (oper === "-") {
-        return subtract(val1, val2)
+        return subtract(num1, num2)
     } else if (oper === "*") {
-        return multiply(val1, val2)
+        return multiply(num1, num2)
     } else if (oper === "/") {
-        return divide(val1, val2)
+        return divide(num1, num2)
     }
 }
 
 function calculateResult() {
-    result = Math.round(operate(val1, val2, operator) * 100) / 100
+    let calculatedResult = operate(val1, val2, operator)
+
+    if (calculatedResult != "error") {
+        result = Math.round(calculatedResult * 100) / 100
+    } else {
+        result = calculatedResult
+    }
     updateDisplay(result)
     clearValues()
 }
 
 function clear() {
     displayValue.textContent = ""
+    result = ""
     clearValues()
 
 }
@@ -60,10 +68,9 @@ function clearValues() {
     val1 = ""
     val2 = ""
     operator = ""
-    result = ""
 }
 
-function updateDisplay(val1 = "", val2 = "", operator = "", result = "") {
+function updateDisplay() {
     if (result === "") {
         displayValue.textContent = val1 + operator + val2
     } else {

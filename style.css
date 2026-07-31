@@ -18,6 +18,18 @@
     grid-template-columns: 100px 100px 100px 100px;
 }
 
+.number {
+    background-color: #f5f5ef;
+}
+
+.operator,
+.result,
+.clear,
+#no0 {
+    background-color: #d7d7c1;
+
+}
+
 button {
     height: 100px;
     border-radius: 50px;
@@ -26,4 +38,15 @@ button {
     font-weight: bold;
     padding: 0;
     font-family: 'Courier New', Courier, monospace;
+}
+
+.number:hover {
+    background-color: #e1e1d0 !important;
+}
+
+.operator:hover,
+.result:hover, 
+.clear:hover,
+#no0:hover {
+    background-color: #c3c3a2 !important;
 }
